@@ -1,0 +1,383 @@
+<!-- ====================================
+    PERSONAL PORTFOLIO WEBSITE
+    HTML Document Structure
+    
+    This is a modern, responsive portfolio website featuring:
+    - Animated navbar with smooth transitions
+    - Hero section with text animation
+    - About section with profile information
+    - Skills showcase with progress bars
+    - Project portfolio display
+    - Contact form and information
+    - Animated footer with social links
+    ==================================== -->
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <!-- Character encoding for proper text rendering -->
+    <meta charset="UTF-8">
+    <!-- Viewport meta tag for responsive design on mobile and desktop devices -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Personal Portfolio</title>
+    
+    <!-- Boxicons CDN: Library of beautiful icons for social media and UI elements -->
+    <link href='https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css' rel='stylesheet'>
+    
+    <!-- External CSS stylesheet containing all styling and animations -->
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- ========== NAVIGATION BAR ==========
+         Fixed navigation bar that stays at the top of the page
+         - Logo on the left side
+         - Hamburger menu for mobile devices
+         - Navigation links that scroll to different sections
+         - Animated gradient background
+    ========================================== -->
+    <nav class="navbar">
+        <!-- Logo/Brand name -->
+        <a href="#" class="logo">Portfolio</a>
+        
+        <!-- Theme Toggle Button - Switches between dark and light mode -->
+        <button class="theme-toggle" id="themeToggle" title="Toggle Dark/Light Mode">
+            <i class='bx bxs-sun'></i>
+        </button>
+        
+        <!-- Hamburger menu button for mobile devices (toggles navigation menu) -->
+        <a href="#menu" class="menu-toggle-label hamburger"><i class='bx bx-menu'></i></a>
+        
+        <!-- Navigation menu with anchor links to different sections of the page -->
+        <ul id="menu" class="navbar-list">
+            <li class="active"><a href="#home">Home</a></li>
+            <li><a href="#about">About</a></li>
+            <li><a href="#skills">Skills</a></li>
+            <li><a href="#projects">Projects</a></li>
+            <li><a href="#contact">Contact</a></li>
+        </ul>
+    </nav>
+
+    <!-- ========== HOME SECTION / HERO SECTION ==========
+         Main landing section with:
+         - Personal introduction and name
+         - Animated text showing different roles (Frontend Developer, YouTuber, etc.)
+         - Call-to-action button and social media links
+         - Profile image with rotating border animation
+         - Full viewport height with flex layout
+    ====================================================== -->
+    <section class="home" id="home">
+        <!-- Left side content: Text and personal information -->
+        <div class="home-info">
+            <!-- Main heading with name -->
+            <h1>Hi, I'm <br>Ajay</h1>
+            
+            <!-- Animated dynamic text that cycles through different job titles
+                 Each span has a data-text attribute and --i CSS variable for animation timing
+                 -->
+            <h2>
+                <!-- Animations stagger using CSS var(--i) to create cascading effect -->
+                <span style="--i:4" data-text="Full Stack MERN Developer">Full Stack MERN Developer</span>
+                <span style="--i:3" data-text="Javascript">Javascript</span>
+                <span style="--i:2" data-text="React">React</span>
+                <span style="--i:1" data-text="Node.js">Node.js</span>
+            </h2>
+            <!-- Brief professional description/tagline -->
+            <p>Building seamless digital experiences from the ground up.<br> As a Full Stack MERN Developer, I bridge the gap between intuitive React interfaces and robust Node.js systems. Driven by JavaScript excellence, I transform complex ideas into scalable, <br> end-to-end web applications that are as functional as they are beautiful.</p>
+            
+            <!-- Container for CTA button and social media icons -->
+            <div class="btn-sci">
+                <!-- Primary call-to-action button -->
+                <button class="btn">Hire Me</button>
+                
+                <!-- Social media links container with icons from Boxicons -->
+                <div class="sci">
+                    <a href="#"><i class='bx bxl-github'></i></a>
+                    <a href="#"><i class='bx bxl-linkedin'></i></a>
+                    <a href="#"><i class='bx bxl-twitter'></i></a>
+                    <a href="#"><i class='bx bxl-instagram'></i></a>
+                </div>
+            </div>
+        </div>
+
+        <!-- Right side: Profile image with animated rotating border effect -->
+        <div class="home-img">
+            <div class="img-box">
+                <div class="img-item">
+                    <img src="images/home.png" alt="Profile Photo">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ========== ABOUT SECTION ==========
+         Presents personal information and background:
+         - Profile image (matching home section)
+         - Personal introduction and qualifications
+         - Location, education, and key skills
+         - Two-column layout: image on left, content on right
+    ====================================== -->
+    <section class="about" id="about">
+        <!-- Left side: Profile image with animated rotating border (same style as home) -->
+        <div class="about-img">
+            <div class="img-box">
+                <div class="img-item">
+                    <img src="images/home.png" alt="Profile Photo">
+                </div>
+            </div>
+        </div>
+
+        <!-- Right side: About content and personal details -->
+        <div class="about-info">
+            <!-- Section heading with animated text fill effect -->
+            <h2><span data-text="About Me">About Me</span></h2>
+            
+            <!-- Container for about content -->
+            <div class="about-grid">
+                <div class="about-text">
+                    <p style="font-size: large;">I specialize in creating clean, user-friendly interfaces. With a background in Computer Science, I love solving complex problems through code.</p>
+                </div>
+                <!-- About details as cards -->
+                <div class="about-cards">
+                    <div class="about-card">
+                        <i class='bx bx-map'></i>
+                        <h4>Location</h4>
+                        <p>Kochi, India</p>
+                    </div>
+                    <div class="about-card">
+                        <i class='bx bx-book'></i>
+                        <h4>Education</h4>
+                        <p>Masters in Business Administration</p>
+                    </div>
+                    <div class="about-card">
+                        <i class='bx bx-code-alt'></i>
+                        <h4>Skills</h4>
+                        <p>HTML, CSS, JS, Python</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ========== SKILLS SECTION ==========
+         Displays professional skills with progress bars:
+         - Frontend skills (HTML, CSS, JavaScript)
+         - Backend skills (Python, Node.js)
+         - Tools and technologies (Git, VS Code)
+         - Visual progress bars showing proficiency level
+         - Grid layout with three skill categories
+    ====================================== -->
+    <section class="skills" id="skills">
+        <!-- Skills container with heading and grid -->
+        <div class="skills-info">
+            <!-- Section heading with animated text fill effect -->
+            <h2><span data-text="My Skills">My Skills</span></h2>
+            
+            <!-- Grid layout for skill categories -->
+            <div class="skills-grid">
+                <div class="skill-category">
+                    <h3><i class='bx bx-code-alt'></i> Frontend</h3>
+                    <div class="skill-item">
+                        <span>HTML</span>
+                        <div class="progress-bar">
+                            <div class="progress" style="width: 90%;"></div>
+                        </div>
+                    </div>
+                    <div class="skill-item">
+                        <span>CSS</span>
+                        <div class="progress-bar">
+                            <div class="progress" style="width: 85%;"></div>
+                        </div>
+                    </div>
+                    <div class="skill-item">
+                        <span>JavaScript</span>
+                        <div class="progress-bar">
+                            <div class="progress" style="width: 80%;"></div>
+                        </div>
+                    </div>
+                </div>
+                <div class="skill-category">
+                    <h3><i class='bx bx-server'></i> Backend</h3>
+                    <div class="skill-item">
+                        <span>Python</span>
+                        <div class="progress-bar">
+                            <div class="progress" style="width: 75%;"></div>
+                        </div>
+                    </div>
+                    <div class="skill-item">
+                        <span>Node.js</span>
+                        <div class="progress-bar">
+                            <div class="progress" style="width: 70%;"></div>
+                        </div>
+                    </div>
+                </div>
+                <div class="skill-category">
+                    <h3><i class='bx bx-wrench'></i> Tools</h3>
+                    <div class="skill-item">
+                        <span>Git</span>
+                        <div class="progress-bar">
+                            <div class="progress" style="width: 85%;"></div>
+                        </div>
+                    </div>
+                    <div class="skill-item">
+                        <span>VS Code</span>
+                        <div class="progress-bar">
+                            <div class="progress" style="width: 90%;"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ========== PROJECTS SECTION ==========
+         Portfolio showcase of completed projects:
+         - Project cards with images, descriptions, and links
+         - Hover effects for interactivity
+         - Grid layout that's responsive
+         - Each card displays project name, description, and action link
+    ====================================== -->
+    <section class="projects" id="projects">
+        <!-- Projects container with heading and grid -->
+        <div class="projects-info">
+            <h2><span data-text="My Projects">My Projects</span></h2>
+            <div class="projects-grid">
+                <div class="project-card">
+                    <div class="project-image">
+                        <img src="images/project1.jpg" alt="Project 1">
+                    </div>
+                    <div class="project-content">
+                        <h3>Portfolio Website</h3>
+                        <p>A responsive portfolio website built with HTML, CSS, and JavaScript.</p>
+                        <a href="#" class="project-link">View Project</a>
+                    </div>
+                </div>
+                <div class="project-card">
+                    <div class="project-image">
+                        <img src="images/project2.jpg" alt="Project 2">
+                    </div>
+                    <div class="project-content">
+                        <h3>E-commerce Site</h3>
+                        <p>An online store with shopping cart functionality using React and Node.js.</p>
+                        <a href="#" class="project-link">View Project</a>
+                    </div>
+                </div>
+                <div class="project-card">
+                    <div class="project-image">
+                        <img src="images/project3.jpg" alt="Project 3">
+                    </div>
+                    <div class="project-content">
+                        <h3>Weather App</h3>
+                        <p>A weather application that fetches data from an API and displays forecasts.</p>
+                        <a href="#" class="project-link">View Project</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ========== CONTACT SECTION ==========
+         Contains contact form and information:
+         - Contact form with name, email, and message fields
+         - Contact information (email, phone, location)
+         - Two-column layout on desktop, single column on mobile
+         - Icons for different contact methods
+    ====================================== -->
+    <section class="contact" id="contact">
+        <!-- Contact information container -->
+        <div class="contact-info">
+            <h2><span data-text="Contact Me">Contact Me</span></h2>
+            <div class="contact-content">
+                <div class="contact-form">
+                    <form action="#" method="post">
+                        <div class="form-group">
+                            <input type="text" name="name" placeholder="Your Name" required>
+                        </div>
+                        <div class="form-group">
+                            <input type="email" name="email" placeholder="Your Email" required>
+                        </div>
+                        <div class="form-group">
+                            <textarea name="message" placeholder="Your Message" rows="5" required></textarea>
+                        </div>
+                        <button type="submit" class="submit-btn">Send Message</button>
+                    </form>
+                </div>
+                <div class="contact-details">
+                    <div class="contact-card">
+                        <i class='bx bx-envelope'></i>
+                        <h4>Email</h4>
+                        <span>ajay@example.com</span>
+                    </div>
+                    <div class="contact-card">
+                        <i class='bx bx-phone'></i>
+                        <h4>Phone</h4>
+                        <span>+1 234 567 890</span>
+                    </div>
+                    <div class="contact-card">
+                        <i class='bx bx-map'></i>
+                        <h4>Location</h4>
+                        <span>Kochi, India</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ========== BACKGROUND ANIMATION ==========
+         Creates an animated effect when page loads:
+         - Six bars that slide down from top
+         - Staggered timing creates sequential animation
+         - Uses CSS custom property --i for timing
+    ======================================== -->
+    <div class="bars-animation">
+        <div class="bar" style="--i:6;"></div>
+        <div class="bar" style="--i:5;"></div>
+        <div class="bar" style="--i:4;"></div>
+        <div class="bar" style="--i:3;"></div>
+        <div class="bar" style="--i:2;"></div>
+        <div class="bar" style="--i:1;"></div>
+    </div>
+
+    <!-- ========== FOOTER SECTION ==========
+         Bottom section of website containing:
+         - Brand information and tagline
+         - Navigation links
+         - Social media links
+         - Copyright information
+         - Uses gradient color scheme matching navbar
+    ====================================== -->
+    <footer class="footer">
+        <div class="footer-content">
+            <div class="footer-section">
+                <h3>Portfolio</h3>
+                <p>Creating beautiful and functional web experiences.</p>
+            </div>
+            <div class="footer-section">
+                <h4>Navigation</h4>
+                <ul class="footer-links">
+                    <li><a href="#home">Home</a></li>
+                    <li><a href="#about">About</a></li>
+                    <li><a href="#skills">Skills</a></li>
+                    <li><a href="#projects">Projects</a></li>
+                    <li><a href="#contact">Contact</a></li>
+                </ul>
+            </div>
+            <div class="footer-section">
+                <h4>Connect</h4>
+                <div class="footer-social">
+                    <a href="#"><i class='bx bxl-github'></i></a>
+                    <a href="#"><i class='bx bxl-linkedin'></i></a>
+                    <a href="#"><i class='bx bxl-twitter'></i></a>
+                    <a href="#"><i class='bx bxl-instagram'></i></a>
+                </div>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2026 Ajay William. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <!-- Theme Toggle Script - Handles dark/light mode switching -->
+    <script src="theme.js"></script>
+</body>
+</html>
